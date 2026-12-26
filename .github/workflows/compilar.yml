@@ -1,0 +1,25 @@
+name: Compilar SERNA VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - name: Descargar el proyecto
+        uses: actions/checkout@v5
+
+      - name: Configurar
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Guardar el VST3
+        uses: actions/upload-artifact@v6
+        with:
+          name: SERNA-VST3-Windows
+          path: build/Serna_artefacts/Release/VST3/
+          if-no-files-found: error
